@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papan Peringkat Evaluasi SKI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #059669; /* Hijau Zamrud */
+            --primary-light: #ECFDF5;
+            --bg-color: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --gold: #D97706;
+            --silver: #64748B;
+            --bronze: #B45309;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .container { width: 100%; max-width: 750px; background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid var(--border); }
+        .header { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; padding: 30px; text-align: center; }
+        .header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        
+        .content { padding: 30px; }
+        
+        /* Filter Kelas */
+        .filter-section { display: flex; gap: 10px; margin-bottom: 25px; overflow-x: auto; padding-bottom: 5px; }
+        .filter-btn { background: #F1F5F9; border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-muted); transition: all 0.2s; white-space: nowrap; }
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* List Peringkat */
+        .leaderboard-list { display: flex; flex-direction: column; gap: 12px; }
+        .leaderboard-item { display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 1px solid var(--border); padding: 14px 18px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: transform 0.2s; }
+        .leaderboard-item:hover { transform: translateY(-2px); }
+        
+        .user-info { display: flex; align-items: center; gap: 14px; }
+        .rank-badge { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #F1F5F9; color: var(--text-muted); flex-shrink: 0; }
+        
+        /* Warna Khusus Top 3 */
+        .leaderboard-item:nth-child(1) { border-color: #FBBF24; background: #FFFBEB; }
+        .leaderboard-item:nth-child(1) .rank-badge { background: #F59E0B; color: white; }
+        
+        .leaderboard-item:nth-child(2) { border-color: #CBD5E1; background: #F8FAFC; }
+        .leaderboard-item:nth-child(2) .rank-badge { background: #94A3B8; color: white; }
+        
+        .leaderboard-item:nth-child(3) { border-color: #D97706; background: #FFF7ED; }
+        .leaderboard-item:nth-child(3) .rank-badge { background: #D97706; color: white; }
+
+        .student-name { font-weight: 700; font-size: 15px; color: var(--text-main); margin-bottom: 2px; }
+        .student-time { font-size: 11px; color: var(--text-muted); }
+        
+        .score-box { text-align: right; }
+        .score-value { font-size: 18px; font-weight: 700; color: var(--primary); }
+        .score-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1><i class="fa-solid fa-trophy" style="color: #FCD34D;"></i> Papan Peringkat Evaluasi Harian</h1>
+        <p>10 Besar Terbaik Hari Ini Berdasarkan Skor Percobaan Pertama (Reset Otomatis Pukul 00.00)</p>
+    </div>
+    
+    <div class="content">
+        <!-- Tombol Pilih Kelas -->
+        <div class="filter-section" id="class-filters">
+            <button class="filter-btn active" onclick="filterClass('7A')">Kelas 7A</button>
+            <button class="filter-btn" onclick="filterClass('7B')">Kelas 7B</button>
+            <button class="filter-btn" onclick="filterClass('7C')">Kelas 7C</button>
+            <button class="filter-btn" onclick="filterClass('8A')">Kelas 8A</button>
+            <button class="filter-btn" onclick="filterClass('8B')">Kelas 8B</button>
+            <button class="filter-btn" onclick="filterClass('8C')">Kelas 8C</button>
+            <button class="filter-btn" onclick="filterClass('9A')">Kelas 9A</button>
+            <button class="filter-btn" onclick="filterClass('9B')">Kelas 9B</button>
+        </div>
+
+        <!-- Daftar Peringkat -->
+        <div class="leaderboard-list" id="leaderboard-container">
+            <div style="text-align: center; color: var(--text-muted); font-size: 13px; padding: 40px;">Memuat data peringkat...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // MASUKKAN URL GOOGLE APPS SCRIPT WEB APP ANDA DI SINI
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQNPKsAItX8AZI9dTklDAGb1j4Jrp77FIMgImPX3Xk19P0LFd49_d7ApZ7yx_iyjsT/exec';
+
+    let currentClass = '7A';
+    let allLeaderboardData = [];
+
+    window.onload = function() {
+        fetchLeaderboardData();
+    };
+
+    function filterClass(className) {
+        currentClass = className;
+        
+        // Atur status aktif pada tombol filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.textContent.includes(className)) {
+                btn.classList.add('active');
+            }
+        });
+
+        renderLeaderboard();
+    }
+
+    function fetchLeaderboardData() {
+        fetch(SCRIPT_URL + "?action=leaderboard")
+        .then(response => response.json())
+        .then(data => {
+            allLeaderboardData = data; 
+            renderLeaderboard();
+        })
+        .catch(err => {
+            console.error("Gagal memuat papan peringkat:", err);
+            document.getElementById("leaderboard-container").innerHTML = `
+                <div style="text-align: center; color: #EF4444; font-size: 13px; padding: 40px;">
+                    Gagal memuat data peringkat. Pastikan URL Script benar.
+                </div>`;
+        });
+    }
+
+    function renderLeaderboard() {
+        const container = document.getElementById("leaderboard-container");
+        container.innerHTML = "";
+
+        // Filter data sesuai kelas yang dipilih
+        let filtered = allLeaderboardData.filter(item => item.class === currentClass);
+
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div style="text-align: center; color: var(--text-muted); font-size: 13px; padding: 40px;">
+                    Belum ada data evaluasi hari ini untuk Kelas ${currentClass}.
+                </div>`;
+            return;
+        }
+
+        // Ambil maksimal 10 teratas
+        let topTen = filtered.slice(0, 10);
+
+        topTen.forEach((item, index) => {
+            let itemHtml = `
+                <div class="leaderboard-item">
+                    <div class="user-info">
+                        <div class="rank-badge">${index + 1}</div>
+                        <div>
+                            <div class="student-name">${escapeHtml(item.name)}</div>
+                            <div class="student-time">Pukul: ${escapeHtml(item.timestamp)}</div>
+                        </div>
+                    </div>
+                    <div class="score-box">
+                        <div class="score-value">${item.score}</div>
+                        <div class="score-label">Skor</div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += itemHtml;
+        });
+    }
+
+    function escapeHtml(text) {
+        if (!text) return "";
+        return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+</script>
+</body>
+</html>
