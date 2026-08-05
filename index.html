@@ -156,7 +156,10 @@
             return;
         }
 
-        // Ambil maksimal 10 teratas
+        // URUTKAN BERDASARKAN SKOR TERTINGGI (Descending)
+        filtered.sort((a, b) => Number(b.score) - Number(a.score));
+
+        // Ambil maksimal 10 teratas setelah diurutkan
         let topTen = filtered.slice(0, 10);
 
         topTen.forEach((item, index) => {
@@ -178,7 +181,6 @@
             container.innerHTML += itemHtml;
         });
     }
-
     function escapeHtml(text) {
         if (!text) return "";
         return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
