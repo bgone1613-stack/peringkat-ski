@@ -89,14 +89,14 @@
         <div class="filter-group">
             <span class="filter-label"><i class="fa-solid fa-school"></i> Pilih Kelas:</span>
             <div class="filter-section" id="class-filters">
-                <button class="filter-btn active" onclick="filterClass('IX A')">IX A</button>
+                <button class="filter-btn active" onclick="filterClass('VII A')">VII A</button>
+                <button class="filter-btn" onclick="filterClass('VII B')">VII B</button>
+                <button class="filter-btn" onclick="filterClass('VII C')">VII C</button>
+                <button class="filter-btn" onclick="filterClass('VIII A')">VIII A</button>
+                <button class="filter-btn" onclick="filterClass('VIII B')">VIII B</button>
+                <button class="filter-btn" onclick="filterClass('VIII C')">VIII C</button>
+                <button class="filter-btn" onclick="filterClass('IX A')">IX A</button>
                 <button class="filter-btn" onclick="filterClass('IX B')">IX B</button>
-                <button class="filter-btn" onclick="filterClass('7A')">Kelas 7A</button>
-                <button class="filter-btn" onclick="filterClass('7B')">Kelas 7B</button>
-                <button class="filter-btn" onclick="filterClass('7C')">Kelas 7C</button>
-                <button class="filter-btn" onclick="filterClass('8A')">Kelas 8A</button>
-                <button class="filter-btn" onclick="filterClass('8B')">Kelas 8B</button>
-                <button class="filter-btn" onclick="filterClass('8C')">Kelas 8C</button>
             </div>
         </div>
 
@@ -119,7 +119,7 @@
     // MASUKKAN URL GOOGLE APPS SCRIPT WEB APP ANDA DI SINI
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5dob6_pUQsLDU_EcAPBc1YCwGWFeTfRh06cP-988zgsADmcfxQrr9kRJzi1I646Yv/exec';
 
-    let currentClass = 'IX A';
+    let currentClass = 'VII A';
     let currentMateri = '';
     let allLeaderboardData = [];
 
@@ -151,7 +151,6 @@
         .then(data => {
             allLeaderboardData = data; 
             
-            // Ekstrak daftar materi unik untuk dimasukkan ke dalam elemen <select>
             let materiSet = [...new Set(data.map(item => item.materi))].filter(Boolean);
             let selectHtml = `<option value="">-- Semua Materi / Bab --</option>`;
             
@@ -161,9 +160,8 @@
             
             document.getElementById('materi-select').innerHTML = selectHtml;
             
-            // Set materi pertama sebagai default jika ada
             if(materiSet.length > 0) {
-                currentMateri = ''; // Default semua materi atau pilih materi pertama
+                currentMateri = ''; 
             }
 
             renderLeaderboard();
@@ -177,13 +175,32 @@
         });
     }
 
+    // Fungsi normalisasi agar pencocokan kelas fleksibel (Romawi <-> Angka & Abaikan kata 'kelas')
+    function romanToNumber(str) {
+        return str.toLowerCase()
+            .replace(/ix/g, '9')
+            .replace(/viii/g, '8')
+            .replace(/vii/g, '7')
+            .replace(/vi/g, '6')
+            .replace(/v/g, '5')
+            .replace(/iv/g, '4')
+            .replace(/iii/g, '3')
+            .replace(/ii/g, '2')
+            .replace(/i/g, '1');
+    }
+
+    function normalizeClass(cls) {
+        if (!cls) return "";
+        let cleaned = String(cls).toLowerCase().replace(/kelas/g, "").replace(/\s+/g, "");
+        return romanToNumber(cleaned);
+    }
+
     function renderLeaderboard() {
         const container = document.getElementById("leaderboard-container");
         container.innerHTML = "";
 
-        // Filter data sesuai kelas dan materi yang dipilih
         let filtered = allLeaderboardData.filter(item => {
-            let matchClass = item.class && item.class.trim().toLowerCase() === currentClass.trim().toLowerCase();
+            let matchClass = normalizeClass(item.class) === normalizeClass(currentClass);
             let matchMateri = currentMateri === "" || item.materi === currentMateri;
             return matchClass && matchMateri;
         });
@@ -196,15 +213,12 @@
             return;
         }
 
-        // URUTKAN BERDASARKAN SKOR TERTINGGI (Descending)
-        // Jika skor sama, diurutkan siapa yang lebih dulu mengirimkan (timestamp)
         filtered.sort((a, b) => {
             let scoreDiff = Number(b.score) - Number(a.score);
             if (scoreDiff !== 0) return scoreDiff;
             return a.timestamp.localeCompare(b.timestamp);
         });
 
-        // Ambil maksimal 10 teratas (Top 10)
         let topTen = filtered.slice(0, 10);
 
         topTen.forEach((item, index) => {
