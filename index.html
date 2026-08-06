@@ -23,31 +23,35 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
         body { 
-    background-color: var(--bg-color); 
-    color: var(--text-main); 
-    width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-    overflow: hidden; 
-    display: flex;                  /* Membuat sistem pengatur posisi aktif */
-    justify-content: center;        /* Memposisikan kuis agar ke tengah secara horizontal */
-    align-items: flex-start;        /* Menjaga posisi kuis tetap di atas (tidak melayang di tengah vertikal) */
-}
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 10px;
+            display: flex;            
+            justify-content: center;     
+            align-items: flex-start;     
+        }
         .container { width: 100%; max-width: 750px; background: var(--card-bg); border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid var(--border); }
         .header { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; padding: 30px; text-align: center; }
-        .header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .header p { font-size: 14px; opacity: 0.9; }
+        .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .header p { font-size: 13px; opacity: 0.9; }
         
-        .content { padding: 30px; }
+        .content { padding: 25px; }
         
-        /* Filter Kelas */
-        .filter-section { display: flex; gap: 10px; margin-bottom: 25px; overflow-x: auto; padding-bottom: 5px; }
-        .filter-btn { background: #F1F5F9; border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-muted); transition: all 0.2s; white-space: nowrap; }
+        /* Filter Section */
+        .filter-group { margin-bottom: 20px; }
+        .filter-label { font-size: 13px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 8px; }
+        
+        .filter-section { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; }
+        .filter-btn { background: #F1F5F9; border: 1px solid var(--border); padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-muted); transition: all 0.2s; white-space: nowrap; }
         .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
+        .materi-select { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; font-weight: 500; background: #FFF; color: var(--text-main); outline: none; cursor: pointer; }
+
         /* List Peringkat */
-        .leaderboard-list { display: flex; flex-direction: column; gap: 12px; }
+        .leaderboard-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
         .leaderboard-item { display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 1px solid var(--border); padding: 14px 18px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: transform 0.2s; }
         .leaderboard-item:hover { transform: translateY(-2px); }
         
@@ -76,21 +80,32 @@
 
 <div class="container">
     <div class="header">
-        <h1><i class="fa-solid fa-trophy" style="color: #FCD34D;"></i> Papan Peringkat Evaluasi Harian</h1>
-        <p>10 Besar Terbaik Hari Ini Berdasarkan Skor Percobaan Pertama (Reset Otomatis Pukul 00.00)</p>
+        <h1><i class="fa-solid fa-trophy" style="color: #FCD34D;"></i> Papan Peringkat Evaluasi SKI</h1>
+        <p>Top 10 Terbaik Berdasarkan Materi & Kelas (Reset Otomatis Harian)</p>
     </div>
     
     <div class="content">
-        <!-- Tombol Pilih Kelas -->
-        <div class="filter-section" id="class-filters">
-            <button class="filter-btn active" onclick="filterClass('7A')">Kelas 7A</button>
-            <button class="filter-btn" onclick="filterClass('7B')">Kelas 7B</button>
-            <button class="filter-btn" onclick="filterClass('7C')">Kelas 7C</button>
-            <button class="filter-btn" onclick="filterClass('8A')">Kelas 8A</button>
-            <button class="filter-btn" onclick="filterClass('8B')">Kelas 8B</button>
-            <button class="filter-btn" onclick="filterClass('8C')">Kelas 8C</button>
-            <button class="filter-btn" onclick="filterClass('9A')">Kelas 9A</button>
-            <button class="filter-btn" onclick="filterClass('9B')">Kelas 9B</button>
+        <!-- Filter Kelas -->
+        <div class="filter-group">
+            <span class="filter-label"><i class="fa-solid fa-school"></i> Pilih Kelas:</span>
+            <div class="filter-section" id="class-filters">
+                <button class="filter-btn active" onclick="filterClass('IX A')">IX A</button>
+                <button class="filter-btn" onclick="filterClass('IX B')">IX B</button>
+                <button class="filter-btn" onclick="filterClass('7A')">Kelas 7A</button>
+                <button class="filter-btn" onclick="filterClass('7B')">Kelas 7B</button>
+                <button class="filter-btn" onclick="filterClass('7C')">Kelas 7C</button>
+                <button class="filter-btn" onclick="filterClass('8A')">Kelas 8A</button>
+                <button class="filter-btn" onclick="filterClass('8B')">Kelas 8B</button>
+                <button class="filter-btn" onclick="filterClass('8C')">Kelas 8C</button>
+            </div>
+        </div>
+
+        <!-- Filter Materi / Bab -->
+        <div class="filter-group">
+            <span class="filter-label"><i class="fa-solid fa-book-open"></i> Pilih Materi / Bab:</span>
+            <select id="materi-select" class="materi-select" onchange="filterMateri()">
+                <option value="">-- Memuat Daftar Materi --</option>
+            </select>
         </div>
 
         <!-- Daftar Peringkat -->
@@ -102,9 +117,10 @@
 
 <script>
     // MASUKKAN URL GOOGLE APPS SCRIPT WEB APP ANDA DI SINI
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxTVLqINGNgi_Xc_JUUBiZhJDFPqMj5Z3MDASXaQRn5ARNUjLkdueCy7GWtnkc5X9E/exec';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5dob6_pUQsLDU_EcAPBc1YCwGWFeTfRh06cP-988zgsADmcfxQrr9kRJzi1I646Yv/exec';
 
-    let currentClass = '7A';
+    let currentClass = 'IX A';
+    let currentMateri = '';
     let allLeaderboardData = [];
 
     window.onload = function() {
@@ -114,14 +130,18 @@
     function filterClass(className) {
         currentClass = className;
         
-        // Atur status aktif pada tombol filter
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.classList.remove('active');
-            if(btn.textContent.includes(className)) {
+            if(btn.textContent.trim() === className) {
                 btn.classList.add('active');
             }
         });
 
+        renderLeaderboard();
+    }
+
+    function filterMateri() {
+        currentMateri = document.getElementById('materi-select').value;
         renderLeaderboard();
     }
 
@@ -130,6 +150,22 @@
         .then(response => response.json())
         .then(data => {
             allLeaderboardData = data; 
+            
+            // Ekstrak daftar materi unik untuk dimasukkan ke dalam elemen <select>
+            let materiSet = [...new Set(data.map(item => item.materi))].filter(Boolean);
+            let selectHtml = `<option value="">-- Semua Materi / Bab --</option>`;
+            
+            materiSet.forEach(materi => {
+                selectHtml += `<option value="${escapeHtml(materi)}">${escapeHtml(materi)}</option>`;
+            });
+            
+            document.getElementById('materi-select').innerHTML = selectHtml;
+            
+            // Set materi pertama sebagai default jika ada
+            if(materiSet.length > 0) {
+                currentMateri = ''; // Default semua materi atau pilih materi pertama
+            }
+
             renderLeaderboard();
         })
         .catch(err => {
@@ -145,21 +181,30 @@
         const container = document.getElementById("leaderboard-container");
         container.innerHTML = "";
 
-        // Filter data sesuai kelas yang dipilih
-        let filtered = allLeaderboardData.filter(item => item.class === currentClass);
+        // Filter data sesuai kelas dan materi yang dipilih
+        let filtered = allLeaderboardData.filter(item => {
+            let matchClass = item.class && item.class.trim().toLowerCase() === currentClass.trim().toLowerCase();
+            let matchMateri = currentMateri === "" || item.materi === currentMateri;
+            return matchClass && matchMateri;
+        });
 
         if (filtered.length === 0) {
             container.innerHTML = `
                 <div style="text-align: center; color: var(--text-muted); font-size: 13px; padding: 40px;">
-                    Belum ada data evaluasi hari ini untuk Kelas ${currentClass}.
+                    Belum ada data nilai untuk Kelas ${currentClass} pada materi ini.
                 </div>`;
             return;
         }
 
         // URUTKAN BERDASARKAN SKOR TERTINGGI (Descending)
-        filtered.sort((a, b) => Number(b.score) - Number(a.score));
+        // Jika skor sama, diurutkan siapa yang lebih dulu mengirimkan (timestamp)
+        filtered.sort((a, b) => {
+            let scoreDiff = Number(b.score) - Number(a.score);
+            if (scoreDiff !== 0) return scoreDiff;
+            return a.timestamp.localeCompare(b.timestamp);
+        });
 
-        // Ambil maksimal 10 teratas setelah diurutkan
+        // Ambil maksimal 10 teratas (Top 10)
         let topTen = filtered.slice(0, 10);
 
         topTen.forEach((item, index) => {
@@ -169,7 +214,7 @@
                         <div class="rank-badge">${index + 1}</div>
                         <div>
                             <div class="student-name">${escapeHtml(item.name)}</div>
-                            <div class="student-time">Pukul: ${escapeHtml(item.timestamp)}</div>
+                            <div class="student-time"><i class="fa-regular fa-clock"></i> Pukul: ${escapeHtml(item.timestamp)}</div>
                         </div>
                     </div>
                     <div class="score-box">
@@ -181,9 +226,10 @@
             container.innerHTML += itemHtml;
         });
     }
+
     function escapeHtml(text) {
         if (!text) return "";
-        return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 </script>
 </body>
